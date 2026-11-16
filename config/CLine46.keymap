@@ -273,7 +273,6 @@
         //   U: 画面が右にスクロール  O: 画面が左にスクロール
         //      ※ Mac の「ナチュラルなスクロール」を有効にしていると、スクロール方向と移動する向きが逆になる
         //   J: 左クリック  L: 右クリック
-        //   ,: ←  .: →（YouTube などで動画を巻き戻す・早送りするため）
         //   J と K の同時押し: 戻る  K と L の同時押し: 進む（combos で設定）
         //   U と I の同時押し: タブを閉じる（Cmd+W）  I と O の同時押し: 新しいタブ（Cmd+T）（combos で設定）
         //   J と K と L の同時押し: Mac のスクリーンショット（Cmd+Ctrl+Shift+4）（combos で設定）
@@ -283,7 +282,7 @@
             bindings = <
 &trans   &trans   &trans   &trans   &trans   &trans                        &trans           SCROLL_KEY_RIGHT   SCROLL_KEY_DOWN   SCROLL_KEY_LEFT   &trans      &trans
 &trans   &trans   &trans   &trans   &trans   &trans                        &trans           &mkp MB1           SCROLL_KEY_UP     &mkp MB2          &minus_scroll 5 MINUS   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans           &trans             &kp LEFT          &kp RIGHT         &trans      &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans           &trans             &trans            &trans            &trans      &trans
          &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                                                                  &trans   &trans
             >;
         };
@@ -292,12 +291,11 @@
         //   入り方: マウスレイヤーで - を押し続ける
         //   入っている間はボールでスクロールする
         //   I: Cmd+↑  K: Cmd+↓（Karabiner でアプリごとのタブ切り替えに変えている）
-        //   J: コピー（Cmd+C）  L: ペースト（Cmd+V）
-        //   O: 元に戻す（Cmd+Z）
+        //   J: ←  L: →（YouTube などで動画を巻き戻す・早送りするため）
         layer_5 {
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans           &kp LG(UP)     &kp LG(Z)        &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &kp LG(C)        &kp LG(DOWN)   &kp LG(V)        &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans           &kp LG(UP)     &trans           &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &kp LEFT         &kp LG(DOWN)   &kp RIGHT        &trans   &trans
 &trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
          &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                              &trans   &trans
             >;
