@@ -213,10 +213,10 @@
         // 文字入力
         layer_0 {
             bindings = <
-&mt LALT TAB          &kp Q      &kp W       &kp E      &kp R            &kp T                                    &kp Y             &kp U   &kp I       &kp O     &kp P          &kp BSPC
-&ctrl_esc LCTRL ESC   &kp A      &kp S      &kp D      &kp F            &kp G                                    &kp H             &kp J   &kp K       &kp L     &kp MINUS      &kp RET
-&kp LSHIFT            &kp Z      &kp X       &kp C      &kp V            &kp B                                    &kp N             &kp M   &kp COMMA   &kp DOT   &kp SLASH      &kp RSHIFT
-                      &trans      &trans      &trans     &mt LALT LANG2   &lt 1 SPACE   &kp LGUI        &kp RGUI         &lt 2 LANG1                                     &kp C_VOL_DN   &kp C_VOL_UP
+&mt LALT TAB          &kp Q    &kp W    &kp E    &kp R            &kp T                               &kp Y         &kp U   &kp I       &kp O     &kp P          &kp BSPC
+&ctrl_esc LCTRL ESC   &kp A    &kp S    &kp D    &kp F            &kp G                               &kp H         &kp J   &kp K       &kp L     &kp MINUS      &kp RET
+&kp LSHIFT            &kp Z    &kp X    &kp C    &kp V            &kp B                               &kp N         &kp M   &kp COMMA   &kp DOT   &kp SLASH      &kp RSHIFT
+                      &trans   &trans   &trans   &mt LALT LANG2   &lt 1 SPACE   &kp LGUI   &kp RGUI   &lt 2 LANG1                                 &kp C_VOL_DN   &kp C_VOL_UP
             >;
         };
 
@@ -228,10 +228,10 @@
         //   右下の2キー: 画面の明るさ
         layer_1 {
             bindings = <
-&trans   &kp LA(BSPC)   &kp LA(LEFT)   &kp UP     &kp LA(RIGHT)   &kp LA(DEL)                          &kp N5     &kp N6      &kp N7      &kp N8   &kp N9   &trans
-&trans   &kp LG(LEFT)   &kp LEFT       &kp DOWN   &kp RIGHT       &kp LG(RIGHT)                        &kp N0     &kp N1      &kp N2      &kp N3   &kp N4   &trans
-&trans   &trans         &trans         &trans     &trans          &trans                               &kp PLUS   &kp MINUS   &kp ASTRK   &trans   &trans   &trans
-         &trans         &trans         &trans     &trans          &trans          &trans      &trans   &trans                              &kp C_BRI_DN   &kp C_BRI_UP
+&trans   &kp LA(BSPC)   &kp LA(LEFT)   &kp UP     &kp LA(RIGHT)   &kp LA(DEL)                       &kp N5     &kp N6      &kp N7      &kp N8   &kp N9         &trans
+&trans   &kp LG(LEFT)   &kp LEFT       &kp DOWN   &kp RIGHT       &kp LG(RIGHT)                     &kp N0     &kp N1      &kp N2      &kp N3   &kp N4         &trans
+&trans   &trans         &trans         &trans     &trans          &trans                            &kp PLUS   &kp MINUS   &kp ASTRK   &trans   &trans         &trans
+         &trans         &trans         &trans     &trans          &trans          &trans   &trans   &trans                                      &kp C_BRI_DN   &kp C_BRI_UP
             >;
         };
 
@@ -243,10 +243,10 @@
         //   H # hash          N & 'n (and)   M % mod        P + plus
         layer_2 {
             bindings = <
-&trans   &kp SQT   &kp DQT     &kp EQUAL     &kp CARET   &kp TILDE                        &trans      &kp LPAR   &kp RPAR   &trans     &kp PLUS    &trans
-&trans   &kp AT    &kp ASTRK   &kp DLLR      &trans      &kp GRAVE                        &kp HASH    &kp LBKT   &kp RBKT   &trans     &trans      &trans
-&trans   &trans    &kp EXCL    &semi_colon   &kp PIPE    &kp BSLH                         &kp AMPS    &kp PRCNT  &trans     &trans     &trans      &trans
-         &trans    &trans      &trans        &trans      &trans      &trans      &trans   &trans                                       &trans      &trans
+&trans   &kp SQT   &kp DQT     &kp EQUAL     &kp CARET   &kp TILDE                     &trans     &kp LPAR    &kp RPAR   &trans   &kp PLUS   &trans
+&trans   &kp AT    &kp ASTRK   &kp DLLR      &trans      &kp GRAVE                     &kp HASH   &kp LBKT    &kp RBKT   &trans   &trans     &trans
+&trans   &trans    &kp EXCL    &semi_colon   &kp PIPE    &kp BSLH                      &kp AMPS   &kp PRCNT   &trans     &trans   &trans     &trans
+         &trans    &trans      &trans        &trans      &trans      &trans   &trans   &trans                                     &trans     &trans
             >;
         };
 
@@ -260,10 +260,10 @@
         //   B: 電池の残量を LED で表示する（battery）
         layer_3 {
             bindings = <
-&trans        &trans   &trans   &trans     &trans   &trans                        &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4    &trans
-&trans        &trans   &trans   &trans     &trans   &trans                        &bt BT_DISC 0   &bt BT_DISC 1   &bt BT_DISC 2   &bt BT_DISC 3   &bt BT_DISC 4   &trans
-&bootloader   &trans   &trans   &ind_con   &trans   &ind_bat                      &trans          &trans          &trans          &trans          &trans          &bootloader
-              &trans   &trans   &trans     &trans   &trans   &trans    &trans   &studio_unlock                                                  &bt BT_CLR      &bt BT_CLR_ALL
+&trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_SEL 0     &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4    &trans
+&trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_DISC 0    &bt BT_DISC 1   &bt BT_DISC 2   &bt BT_DISC 3   &bt BT_DISC 4   &trans
+&bootloader   &trans   &trans   &ind_con   &trans   &ind_bat                     &trans           &trans          &trans          &trans          &trans          &bootloader
+              &trans   &trans   &trans     &trans   &trans     &trans   &trans   &studio_unlock                                                   &bt BT_CLR      &bt BT_CLR_ALL
             >;
         };
 
@@ -280,10 +280,10 @@
         //   -: 単押しで -、押している間スクロールレイヤー
         layer_4 {
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans           SCROLL_KEY_RIGHT   SCROLL_KEY_DOWN   SCROLL_KEY_LEFT   &trans      &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans           &mkp MB1           SCROLL_KEY_UP     &mkp MB2          &minus_scroll 5 MINUS   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans           &trans             &trans            &trans            &trans      &trans
-         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                                                                  &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   SCROLL_KEY_RIGHT   SCROLL_KEY_DOWN   SCROLL_KEY_LEFT   &trans                  &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &mkp MB1           SCROLL_KEY_UP     &mkp MB2          &minus_scroll 5 MINUS   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans             &trans            &trans            &trans                  &trans
+         &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                                          &trans                  &trans
             >;
         };
 
@@ -294,10 +294,10 @@
         //   J: ←  L: →（YouTube などで動画を巻き戻す・早送りするため）
         layer_5 {
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans           &kp LG(UP)     &trans           &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &kp LEFT         &kp LG(DOWN)   &kp RIGHT        &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                              &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans     &kp LG(UP)     &trans      &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &kp LEFT   &kp LG(DOWN)   &kp RIGHT   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans     &trans         &trans      &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                         &trans   &trans
             >;
         };
     };
