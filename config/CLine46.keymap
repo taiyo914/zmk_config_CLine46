@@ -101,10 +101,24 @@
             bindings = <&msc>, <&scroll_tap>;
         };
 
-        // Ctrl キー。単押しで Esc、ホールドで Ctrl
+        // Ctrl キー。単押しで Backspace、ホールドで Ctrl
         // - 200ms 以内に離すとタップ、別のキーを押した時点でホールドになる
+        // - 1回打ってから 200ms 以内にもう一度押して押し続けると、Backspace を連続で入力する
 
-        ctrl_esc: ctrl_esc {
+        ctrl_bspc: ctrl_bspc {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // 左 Shift キー。単押しで Esc、ホールドで Shift
+        // - 200ms 以内に離すとタップ、別のキーを押した時点でホールドになる
+        // - Esc の直後に Shift と文字を打てるように、連続で押しても Esc を連続入力しない（quick-tap-ms を付けない）
+
+        shift_esc: shift_esc {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
@@ -214,8 +228,8 @@
         layer_0 {
             bindings = <
 &mt LALT TAB          &kp Q    &kp W    &kp E    &kp R            &kp T                               &kp Y         &kp U   &kp I       &kp O     &kp P          &kp BSPC
-&ctrl_esc LCTRL ESC   &kp A    &kp S    &kp D    &kp F            &kp G                               &kp H         &kp J   &kp K       &kp L     &kp MINUS      &kp RET
-&kp LSHIFT            &kp Z    &kp X    &kp C    &kp V            &kp B                               &kp N         &kp M   &kp COMMA   &kp DOT   &kp SLASH      &kp RSHIFT
+&ctrl_bspc LCTRL BSPC &kp A    &kp S    &kp D    &kp F            &kp G                               &kp H         &kp J   &kp K       &kp L     &kp MINUS      &kp RET
+&shift_esc LSHIFT ESC &kp Z   &kp X    &kp C    &kp V            &kp B                               &kp N         &kp M   &kp COMMA   &kp DOT   &kp SLASH      &kp RSHIFT
                       &trans   &trans   &trans   &kp LALT         &lt 1 SPACE   &kp LGUI   &mt RGUI LANG2   &lt 2 LANG1                           &kp C_VOL_DN   &kp C_VOL_UP
             >;
         };
@@ -241,10 +255,11 @@
         //   A @ at            S * star       D $ dollar     G ` grave
         //   X ! eXclamation   C : colon      V | vertical   B \ backslash
         //   H # hash          N & 'n (and)   M % mod        P + plus
+        //   F /  Y ?  L <  L の右のキー >
         layer_2 {
             bindings = <
-&trans   &kp SQT   &kp DQT     &kp EQUAL     &kp CARET   &kp TILDE                     &trans     &kp LPAR    &kp RPAR   &trans   &kp PLUS   &trans
-&trans   &kp AT    &kp ASTRK   &kp DLLR      &trans      &kp GRAVE                     &kp HASH   &kp LBKT    &kp RBKT   &trans   &trans     &trans
+&trans   &kp SQT   &kp DQT     &kp EQUAL     &kp CARET   &kp TILDE                     &kp QMARK  &kp LPAR    &kp RPAR   &trans   &kp PLUS   &trans
+&trans   &kp AT    &kp ASTRK   &kp DLLR      &kp SLASH   &kp GRAVE                     &kp HASH   &kp LBKT    &kp RBKT   &kp LT   &kp GT     &trans
 &trans   &trans    &kp EXCL    &semi_colon   &kp PIPE    &kp BSLH                      &kp AMPS   &kp PRCNT   &trans     &trans   &trans     &trans
          &trans    &trans      &trans        &trans      &trans      &trans   &trans   &trans                                     &trans     &trans
             >;

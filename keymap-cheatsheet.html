@@ -222,10 +222,10 @@ const BASE = [
   k("Tab","mod","⌥ Option"), k("Q"),k("W"),k("E"),k("R"),k("T"),
   k("Y"),k("U"),k("I"),k("O"),k("P"), k("⌫","edit","","Backspace"),
 
-  k("Esc","mod","⌃ Control"), k("A"),k("S"),k("D"),k("F"),k("G"),
+  k("⌫","edit","⌃ Control","Backspace"), k("A"),k("S"),k("D"),k("F"),k("G"),
   k("H"),k("J"),k("K"),k("L"), k("-","sym"), k("⏎","edit","","Enter"),
 
-  k("Shift","mod"), k("Z"),k("X"),k("C"),k("V"),k("B"),
+  k("Esc","mod","Shift"), k("Z"),k("X"),k("C"),k("V"),k("B"),
   k("N"),k("M"),k(",","sym"),k(".","sym"),k("/","sym"), k("Shift","mod"),
 
   k("なし","none"), k("なし","none"), k("なし","none"),
@@ -244,7 +244,8 @@ const LAYERS = [
     notes: [
       "<kbd>Space</kbd> を長押しすると「数字と移動」、<kbd>かな</kbd> を長押しすると「記号」のレイヤーに切り替わります。",
       "<kbd>Space</kbd> とその右隣の <kbd>⌘</kbd> を同時に押したままにすると「設定」のレイヤーに切り替わります。",
-      "<kbd>Esc</kbd> は、押したまま別のキーを打つとすぐに <kbd>⌃ Control</kbd> として働きます。",
+      "左手中段の <kbd>⌫</kbd> は、押したまま別のキーを打つとすぐに <kbd>⌃ Control</kbd> として働きます。素早く2回押して、2回目を押し続けると Backspace が連続で入力されます。",
+      "左下の <kbd>Esc</kbd> は、押したまま別のキーを打つとすぐに <kbd>Shift</kbd> として働きます。",
     ],
   },
   {
@@ -277,10 +278,10 @@ const LAYERS = [
     held: [43],
     keys: [
       _, k("'","sym","","Q: quote"), k('"',"sym","","W: w-quote"), k("=","sym","","E: equal"), k("^","sym","","R: raised"), k("~","sym","","T: tilde"),
-      _, k("(","sym"), k(")","sym"), _, k("+","sym","","P: plus"), _,
+      k("?","sym"), k("(","sym"), k(")","sym"), _, k("+","sym","","P: plus"), _,
 
-      _, k("@","sym","","A: at"), k("*","sym","","S: star"), k("$","sym","","D: dollar"), _, k("`","sym","","G: grave"),
-      k("#","sym","","H: hash"), k("[","sym"), k("]","sym"), _,_,_,
+      _, k("@","sym","","A: at"), k("*","sym","","S: star"), k("$","sym","","D: dollar"), k("/","sym"), k("`","sym","","G: grave"),
+      k("#","sym","","H: hash"), k("[","sym"), k("]","sym"), k("<","sym"), k(">","sym"), _,
 
       _, _, k("!","sym","","X: eXclamation"), k(":","sym","","Shift で ;\nC: colon"), k("|","sym","","V: vertical"), k("\\","sym","","B: backslash"),
       k("&","sym","","N: 'n (and)"), k("%","sym","","M: mod"), _,_,_,_,
@@ -290,7 +291,7 @@ const LAYERS = [
     notes: [
       "記号の位置は、英語の呼び名の頭文字で覚えられるようにしています（例: <kbd>A</kbd> の位置が <b>@</b> = <b>a</b>t、<kbd>D</kbd> の位置が <b>$</b> = <b>d</b>ollar）。",
       "<kbd>C</kbd> の位置は、そのまま押すと <b>:</b>、Shift と一緒に押すと <b>;</b> になります。",
-      "かっこは右手の <kbd>U I</kbd> が <b>( )</b>、<kbd>J K</kbd> が <b>[ ]</b> です。",
+      "かっこは右手の <kbd>U I</kbd> が <b>( )</b>、<kbd>J K</kbd> が <b>[ ]</b>、<kbd>L -</kbd> が <b>&lt; &gt;</b> です。",
     ],
   },
   {
