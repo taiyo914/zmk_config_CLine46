@@ -101,29 +101,30 @@
             bindings = <&msc>, <&scroll_tap>;
         };
 
-        // Ctrl キー。単押しで Backspace、ホールドで Ctrl
+        // Ctrl キー。単押しで Esc、ホールドで Ctrl
         // - 200ms 以内に離すとタップ、別のキーを押した時点でホールドになる
-        // - 1回打ってから 200ms 以内にもう一度押して押し続けると、Backspace を連続で入力する
 
-        ctrl_bspc: ctrl_bspc {
+        ctrl_esc: ctrl_esc {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
             bindings = <&kp>, <&kp>;
         };
 
-        // 左 Shift キー。単押しで Esc、ホールドで Shift
-        // - 200ms 以内に離すとタップ、別のキーを押した時点でホールドになる
-        // - Esc の直後に Shift と文字を打てるように、連続で押しても Esc を連続入力しない（quick-tap-ms を付けない）
+        // 文字キーにレイヤーを持たせる設定（例: D を長押しで削除レイヤー）。単押しで文字、押している間レイヤーに入る
+        // - 200ms 以上押したときにホールドになる。200ms 以内に別のキーが押されてもホールド判定はしない
+        // - 直前のキーを打ってから 150ms 以内に押したときは、文章を打っている途中とみなして必ず文字になる
+        // - 1回打ってから 200ms 以内にもう一度押して押し続けると、文字を連続で入力する
 
-        shift_esc: shift_esc {
+        letter_layer: letter_layer {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "hold-preferred";
+            flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            bindings = <&kp>, <&kp>;
+            require-prior-idle-ms = <150>;
+            quick-tap-ms = <200>;
+            bindings = <&mo>, <&kp>;
         };
 
         // 文字キーに修飾キーを持たせる設定（例: A を長押しで Ctrl）。単押しで文字、長押しで修飾キー
@@ -149,6 +150,56 @@
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
+        // , . / を Shift と一緒に押したときの記号を ! ? \ にする（Karabiner の apple-keyboards-shift-symbols と同じ）
+        // - Cmd・Ctrl・Option と一緒に押したときは、ショートカットを変えないように元のキーのまま送る（Cmd+Shift+. など）
+        // - *_shift が Shift のときの記号を決め、外側のキーが Cmd・Ctrl・Option のときに元のキーに戻す
+
+        comma_shift: comma_shift {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&kp EXCL>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        comma_excl: comma_excl {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&comma_shift>, <&kp COMMA>;
+            mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+        };
+
+        dot_shift: dot_shift {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp QMARK>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        dot_qmark: dot_qmark {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&dot_shift>, <&kp DOT>;
+            mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+        };
+
+        // \ は Shift ありだと | になるので、Shift を外して送る
+        slash_shift: slash_shift {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SLASH>, <&unshifted BSLH>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        slash_bslh: slash_bslh {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&slash_shift>, <&kp SLASH>;
+            mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+        };
+
         // マウスレイヤーの - キー。単押しで -、押している間はスクロールレイヤー
         // - 200ms 以内に離すとタップ。押している間に別のキーを押して離したときは、200ms たっていなくてもホールドになる
 
@@ -170,6 +221,24 @@
             key-positions = <40 41>;
             bindings = <&mo 3>;
             layers = <0>;
+        };
+
+        // 右親指の かな とその左隣を同時に押している間も、レイヤー3（設定）に入る
+        // - 左手をつながずに、右手だけで書き込み待ちにするため
+        combo_settings_right {
+            timeout-ms = <50>;
+            key-positions = <42 43>;
+            bindings = <&mo 3>;
+            layers = <0>;
+        };
+
+        // 右下の音量 − と音量 ＋ を同時に押すと、ミュートを切り替える（Karabiner の apple-keyboards-center-macros と同じ）
+        // - 2つのキーが音量キーになっているレイヤーだけで有効にする
+        combo_mute {
+            timeout-ms = <50>;
+            key-positions = <44 45>;
+            bindings = <&kp C_MUTE>;
+            layers = <0 2 4 5 6>;
         };
 
         // マウスレイヤーで J と K を同時に押すと、ブラウザなどで前のページに戻る
@@ -204,11 +273,12 @@
             layers = <4>;
         };
 
-        // マウスレイヤーで J と K と L を同時に押すと、Mac の範囲指定スクリーンショットをクリップボードにコピーする（Cmd+Ctrl+Shift+4）
+        // マウスレイヤーで J と K と L を同時に押すと、Mac の範囲指定スクリーンショットをクリップボードにコピーする（Ctrl+Option+S）
+        // - macOS 本来のショートカットは Cmd+Ctrl+Shift+4 だが、macOS の設定で Ctrl+Option+S に変えている
         combo_mac_screenshot {
             timeout-ms = <50>;
             key-positions = <19 20 21>;
-            bindings = <&kp LG(LC(LS(N4)))>;
+            bindings = <&kp LC(LA(S))>;
             layers = <4>;
         };
 
@@ -227,40 +297,41 @@
         // 文字入力
         layer_0 {
             bindings = <
-&mt LALT TAB          &kp Q    &kp W    &kp E    &kp R            &kp T                               &kp Y         &kp U   &kp I       &kp O     &kp P          &kp BSPC
-&ctrl_bspc LCTRL BSPC &kp A    &kp S    &kp D    &kp F            &kp G                               &kp H         &kp J   &kp K       &kp L     &kp MINUS      &kp RET
-&shift_esc LSHIFT ESC &kp Z   &kp X    &kp C    &kp V            &kp B                               &kp N         &kp M   &kp COMMA   &kp DOT   &kp SLASH      &kp RSHIFT
-                      &trans   &trans   &trans   &kp LALT         &lt 1 SPACE   &kp LGUI   &mt RGUI LANG2   &lt 2 LANG1                           &kp C_VOL_DN   &kp C_VOL_UP
+&mt LALT TAB          &kp Q    &kp W    &kp E               &kp R            &kp T                               &kp Y         &kp U   &kp I          &kp O         &kp P          &kp BSPC
+&ctrl_esc LCTRL ESC   &kp A    &kp S    &letter_layer 6 D   &kp F            &kp G                               &kp H         &kp J   &kp K          &kp L         &kp MINUS      &kp RET
+&kp LSHIFT            &kp Z    &kp X    &kp C               &kp V            &kp B                               &kp N         &kp M   &comma_excl    &dot_qmark    &slash_bslh    &kp RSHIFT
+                      &trans   &trans   &trans              &kp LALT         &lt 1 SPACE   &kp LGUI   &mt RGUI LANG2   &lt 2 LANG1                                  &kp C_VOL_DN   &kp C_VOL_UP
             >;
         };
 
         // 数字と移動
-        //   右手: 数字（中段 H J K L - が 0〜4、上段 Y U I O P が 5〜9）
-        //         演算記号（N + / M - / , *）。. と / は文字入力レイヤーのまま
+        //   右手: 数字（中段 H J K L - が 1〜5、上段 Y U I O P が 6 7 8 9 0。キーボードの数字の段と同じく 1 から始めて 0 を最後に置く）
+        //         計算の基本の記号（下段 N M , . / が + - * / =）
         //   左手: 矢印
-        //   Q: カーソルの左の1単語を削除（Option+Backspace）  T: カーソルの右の1単語を削除（Option+Delete）
         //   右下の2キー: 画面の明るさ
         layer_1 {
             bindings = <
-&trans   &kp LA(BSPC)   &kp LA(LEFT)   &kp UP     &kp LA(RIGHT)   &kp LA(DEL)                       &kp N5     &kp N6      &kp N7      &kp N8   &kp N9         &trans
-&trans   &kp LG(LEFT)   &kp LEFT       &kp DOWN   &kp RIGHT       &kp LG(RIGHT)                     &kp N0     &kp N1      &kp N2      &kp N3   &kp N4         &trans
-&trans   &trans         &trans         &trans     &trans          &trans                            &kp PLUS   &kp MINUS   &kp ASTRK   &trans   &trans         &trans
-         &trans         &trans         &trans     &trans          &trans          &trans   &trans   &trans                                      &kp C_BRI_DN   &kp C_BRI_UP
+&trans   &trans         &kp LA(LEFT)   &kp UP     &kp LA(RIGHT)   &trans                            &kp N6     &kp N7      &kp N8      &kp N9      &kp N0         &trans
+&trans   &kp LG(LEFT)   &kp LEFT       &kp DOWN   &kp RIGHT       &kp LG(RIGHT)                     &kp N1     &kp N2      &kp N3      &kp N4      &kp N5         &trans
+&trans   &trans         &trans         &trans     &trans          &trans                            &kp PLUS   &kp MINUS   &kp ASTRK   &kp SLASH   &kp EQUAL      &trans
+         &trans         &trans         &trans     &trans          &trans          &trans   &trans   &trans                                         &kp C_BRI_DN   &kp C_BRI_UP
             >;
         };
 
         // 記号
         // 英語の呼び名の頭文字などで位置を決めている
         //   Q ' quote         W " w-quote    E = equal      R ^ raised to the power of   T ~ tilde
-        //   A @ at            S * star       D $ dollar     G ` grave
+        //   A @ at            S * star       D $ dollar     F / forward slash            G ` grave
         //   X ! eXclamation   C : colon      V | vertical   B \ backslash
-        //   H # hash          N & 'n (and)   M % mod        P + plus
-        //   F /  Y ?  L <  L の右のキー >
+        //   H # hash          N & 'n (and)   M % mod
+        //   Z + 増加（ぞうか）。押しやすい場所に置きたいので、日本語の読みでこじつけている
+        //   Y ?
+        //   かっこ: U I が ( )、O P が { }、J K が [ ]、L と L の右のキーが < >
         layer_2 {
             bindings = <
-&trans   &kp SQT   &kp DQT     &kp EQUAL     &kp CARET   &kp TILDE                     &kp QMARK  &kp LPAR    &kp RPAR   &trans   &kp PLUS   &trans
+&trans   &kp SQT   &kp DQT     &kp EQUAL     &kp CARET   &kp TILDE                     &kp QMARK  &kp LPAR    &kp RPAR   &kp LBRC &kp RBRC   &trans
 &trans   &kp AT    &kp ASTRK   &kp DLLR      &kp SLASH   &kp GRAVE                     &kp HASH   &kp LBKT    &kp RBKT   &kp LT   &kp GT     &trans
-&trans   &trans    &kp EXCL    &semi_colon   &kp PIPE    &kp BSLH                      &kp AMPS   &kp PRCNT   &trans     &trans   &trans     &trans
+&trans   &kp PLUS  &kp EXCL    &semi_colon   &kp PIPE    &kp BSLH                      &kp AMPS   &kp PRCNT   &trans     &trans   &trans     &trans
          &trans    &trans      &trans        &trans      &trans      &trans   &trans   &trans                                     &trans     &trans
             >;
         };
@@ -269,16 +340,16 @@
         //   上段: Bluetooth の接続先の切り替え
         //   中段: 接続先との切断
         //   右下の2キー: ペアリングの削除
-        //   右親指: ZMK Studio のロック解除
+        //   Enter の位置: ZMK Studio のロック解除（右親指は右手の同時押しで押さえているので、ここに置く）
         //   shiftの位置: 押した側を書き込み待ちの状態にする（リセットボタンを2回押すのと同じ）
         //   C: Bluetooth の接続状況を LED で表示する（connection）
         //   B: 電池の残量を LED で表示する（battery）
         layer_3 {
             bindings = <
 &trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_SEL 0     &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4    &trans
-&trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_DISC 0    &bt BT_DISC 1   &bt BT_DISC 2   &bt BT_DISC 3   &bt BT_DISC 4   &trans
+&trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_DISC 0    &bt BT_DISC 1   &bt BT_DISC 2   &bt BT_DISC 3   &bt BT_DISC 4   &studio_unlock
 &bootloader   &trans   &trans   &ind_con   &trans   &ind_bat                     &trans           &trans          &trans          &trans          &trans          &bootloader
-              &trans   &trans   &trans     &trans   &trans     &trans   &trans   &studio_unlock                                                   &bt BT_CLR      &bt BT_CLR_ALL
+              &trans   &trans   &trans     &trans   &trans     &trans   &trans   &trans                                                           &bt BT_CLR      &bt BT_CLR_ALL
             >;
         };
 
@@ -290,7 +361,7 @@
         //   J: 左クリック  L: 右クリック
         //   J と K の同時押し: 戻る  K と L の同時押し: 進む（combos で設定）
         //   U と I の同時押し: タブを閉じる（Cmd+W）  I と O の同時押し: 新しいタブ（Cmd+T）（combos で設定）
-        //   J と K と L の同時押し: Mac のスクリーンショット（Cmd+Ctrl+Shift+4）（combos で設定）
+        //   J と K と L の同時押し: Mac のスクリーンショット（Ctrl+Option+S）（combos で設定）
         //   U と I と O の同時押し: Shottr のスクリーンショット（Cmd+Shift+2）（combos で設定）
         //   -: 単押しで -、押している間スクロールレイヤー
         layer_4 {
@@ -313,6 +384,20 @@
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   &kp LEFT   &kp LG(DOWN)   &kp RIGHT   &trans   &trans
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans     &trans         &trans      &trans   &trans
          &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                         &trans   &trans
+            >;
+        };
+
+        // 削除
+        //   入り方: D を押し続ける
+        //   J: カーソルの左の1文字を削除（Backspace）  K: カーソルの右の1文字を削除（Delete）
+        //   H: カーソルの左の1単語を削除（Option+Backspace）  L: カーソルの右の1単語を削除（Option+Delete）
+        //   U: カーソルから行の先頭までを削除（Cmd+Backspace）  I: カーソルから行の末尾までを削除（Ctrl+K）
+        layer_6 {
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &kp LG(BSPC)   &kp LC(K)   &trans         &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &kp LA(BSPC)    &kp BSPC       &kp DEL     &kp LA(DEL)    &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &trans         &trans      &trans         &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                                    &trans   &trans
             >;
         };
     };
