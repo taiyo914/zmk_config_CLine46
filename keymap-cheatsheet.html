@@ -97,10 +97,12 @@
   .ball {
     border-radius: 50%; border: 2px solid #9ca3af;
     background: radial-gradient(circle at 35% 35%, #fef3c7, #f59e0b 70%, #b45309);
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 700; color: #451a03;
     aspect-ratio: 1; height: 100%; justify-self: center;
   }
+  /* そのレイヤーでボールを動かしたときの役割 */
+  .ball .ball-role { font-size: 10px; font-weight: 500; margin-top: 2px; }
   .half-label {
     font-size: 12px; color: var(--muted); align-self: end; text-align: center;
   }
@@ -223,12 +225,12 @@ const LAYERS = [
   {
     id: "layer0", name: "文字入力", short: "文字入力",
     enter: "何も押していないときの状態",
-    how: "何もしなくてもこのレイヤーです。ほかのレイヤーのキーから指を離すと、ここに戻ります。",
+    how: "レイヤーキーを押していないときのデフォルトのレイヤーです。",
     held: [],
     keys: BASE,
     notes: [
       "<kbd>Space</kbd> を長押しすると「数字と移動」、<kbd>かな</kbd> を長押しすると「記号」のレイヤーに切り替わります。",
-      "<kbd>かな</kbd> とその左隣の <kbd>英数</kbd> を同時に押したままにすると「設定」のレイヤーに切り替わります。",
+      "<kbd>かな</kbd> と <kbd>英数</kbd>（右手の親指キー2つ）を同時に押したままにすると「設定」のレイヤーに切り替わります。",
       "<kbd>D</kbd> を長押しすると「削除」のレイヤーに切り替わります。",
       "<kbd>,</kbd> <kbd>.</kbd> <kbd>/</kbd> を Shift と一緒に押すと、<b>!</b> <b>?</b> <b>\\</b> になります。<kbd>⌘</kbd> などと一緒に押したとき（<kbd>⌘ Shift .</kbd> など）は変わらないので、ショートカットはそのまま使えます。<ul><li><kbd>,</kbd> と <kbd>.</kbd> を <b>!</b> と <b>?</b> にしたのは、文の終わりに打つ記号をここに集めるためです。</li><li><kbd>/</kbd> を <b>\\</b> にしたのは、<b>/</b> と向きが逆なだけでわかりやすいからです。</li></ul>",
       "右下の <kbd>音量 −</kbd> と <kbd>音量 ＋</kbd> を同時に押すと、ミュートを切り替えます。",
@@ -305,7 +307,7 @@ const LAYERS = [
   {
     id: "layer4", name: "設定", short: "設定",
     enter: "右親指の 英数 と かな を同時に押したまま",
-    how: "<b>かな とその左隣の 英数</b> を同時に押したまま、ほかのキーを押します。",
+    how: "<b>かな と 英数</b>（右手の親指キー2つ）<b>を同時に押したまま</b>、ほかのキーを押します。",
     held: [42, 43],
     keys: [
       _,_,_,_,_,_,
@@ -366,21 +368,23 @@ const LAYERS = [
   {
     id: "layer6", name: "スクロール", short: "スクロール",
     enter: "マウスレイヤーで - を押したまま",
-    how: "マウスレイヤーに入っている状態で、右手の <b>- を押したまま</b> にします。押している間は、<b>トラックボールを動かすと画面がスクロール</b> します。",
+    how: "マウスレイヤーに入っている状態で、右手の <b>- を押したまま</b> にします。押している間は、<b>トラックボールで左右上下にスクロール</b> できます。",
     held: [22],
+    ballRole: "スクロール",
     keys: [
       _,_,_,_,_,_,
-      _, _, k("⌘ ↑","nav","","Karabiner でタブ切り替え"), _, _, _,
+      _, _, k("⌘ ↑","nav","","上のタブへ"), _, _, _,
 
       _,_,_,_,_,_,
-      _, k("←","nav","","動画の巻き戻し"), k("⌘ ↓","nav","","Karabiner でタブ切り替え"), k("→","nav","","動画の早送り"), _, _,
+      _, k("←","nav","","動画の巻き戻し"), k("⌘ ↓","nav","","下のタブへ"), k("→","nav","","動画の早送り"), _, _,
 
       _,_,_,_,_,_, _,_,_,_,_,_,
       _,_,_,_,_,_, _,_, _,_,
     ],
     notes: [
-      "トラックボールを転がすと、マウスカーソルは動かずに画面がスクロールします。",
-      "<kbd>I</kbd> と <kbd>K</kbd> の <b>⌘ ↑ / ⌘ ↓</b> は、Karabiner-Elements の設定で、アプリごとのタブ切り替えに変えています。",
+      "トラックボールで左右上下にスクロールできます。主にスクロールする量を微調整するときに使います。",
+      "<kbd>I</kbd> と <kbd>K</kbd> の <b>⌘ ↑ / ⌘ ↓</b> は、Karabiner-Elements の設定で、アプリごとに垂直タブの移動に割り当てています。<ul><li>例: Chrome では前 / 次のタブ、Slack では前 / 次のチャンネル</li></ul>",
+      "左右の矢印キーは主に動画のスキップ/巻き戻しに使います。",
     ],
   },
 ];
@@ -442,6 +446,12 @@ function renderLayer(layer, number) {
   ball.style.gridColumn = "11 / span 2";
   ball.style.gridRow = "4";
   ball.textContent = "ボール";
+  if (layer.ballRole) {
+    const role = document.createElement("span");
+    role.className = "ball-role";
+    role.textContent = layer.ballRole;
+    ball.appendChild(role);
+  }
   kb.appendChild(ball);
 
   const combosHtml = layer.combos ? `
