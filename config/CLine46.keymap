@@ -311,7 +311,7 @@
         //   X ! eXclamation   C : colon      V | vertical   B \ backslash
         //   H # hash          N & 'n (and)   M % mod
         //   Z + 増加（ぞうか）。押しやすい場所に置きたいので、日本語の読みでこじつけている
-        //   Y ?
+        //   Y ? whY?
         //   かっこ: U I が ( )、O P が { }、J K が [ ]、L と L の右のキーが < >
         layer_2 {
             bindings = <
