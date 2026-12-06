@@ -74,6 +74,8 @@
     text-align: center; overflow: hidden;
     box-shadow: 0 2px 0 rgba(0,0,0,0.08);
   }
+  /* Shift と一緒に押したときの文字を、実際のキーボードの刻印のように上に薄く出す */
+  .key .above { font-size: 11px; font-weight: 500; line-height: 1.1; opacity: 0.45; margin-bottom: 8px; }
   .key .tap { font-weight: 700; font-size: 15px; line-height: 1.2; }
   .key .tap.long { font-size: 12px; }
   .key .hold {
@@ -120,14 +122,9 @@
   .legend i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--border); display: inline-block; }
 
   /* 同時押し */
-  .combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 8px; }
-  .combo {
-    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .combo .keys { white-space: nowrap; }
-  .combo .keys kbd { font-weight: 700; }
-  .combo .arrow { color: var(--muted); }
+  .combos { margin-top: 8px; }
+  .combos .keys { white-space: nowrap; }
+  .combos .keys kbd { font-weight: 700; }
 
   /* レイヤーの入り方の一覧 */
   .map { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
@@ -168,10 +165,8 @@
     <h3>図の見方</h3>
     <ul>
       <li>キーの大きい文字は、<b>短く押して離したとき</b> に入力されるものです。</li>
-      <li>下にある小さい枠の文字は、<b>長押ししたとき</b> の役割です。長押しとは、0.2秒以上押し続けるか、押したまま別のキーを打つことです。</li>
       <li><span style="color:var(--held);font-weight:700">赤い枠</span> のキーは、そのレイヤーに入るために押したままにしておくキーです。</li>
       <li>点線で薄く表示しているキーは、そのレイヤーでは役割が変わらず、文字入力レイヤーと同じものが入力されます。</li>
-      <li>キーボードは左右に分かれています。トラックボールは右手側にあります。</li>
       <li>キーの名前は Mac の表記です。<kbd>⌘</kbd> は Command、<kbd>⌥</kbd> は Option、<kbd>⌃</kbd> は Control です。</li>
     </ul>
     <div class="legend" id="legend"></div>
@@ -186,9 +181,8 @@
       <tr><td>キーボードが反応しない・別の PC につながっている</td><td>設定レイヤーで右手上段の <b>BT 0〜4</b> を押して、つなぎたい PC の番号に切り替える。</td></tr>
       <tr><td>新しい PC とつなぎたい</td><td>設定レイヤーで、まだ使っていない番号の <b>BT</b> キーを押し、PC の Bluetooth 設定からペアリングする。その番号に古い PC が登録されているときは、先に右下の <b>今の接続先を削除</b> を押す。</td></tr>
       <tr><td>電池がどれくらい残っているか知りたい</td><td>設定レイヤーで <b>B</b> の位置のキーを押す。LED の色で残量がわかる。</td></tr>
-      <tr><td>ファームウェアを書き込みたい</td><td>設定レイヤーで、書き込みたい側の <b>Shift の位置</b> のキーを押す。PC に「XIAO-SENSE」というドライブが表示されたら、ファイルをコピーする（<kbd>make build-flash-right</kbd> などを使うと自動でコピーされる）。右手だけなら、右手の親指の同時押しで設定レイヤーに入れば左手はいらない。左手を書き込むときは、右手の電源が入っている必要がある（キーの処理は右手がしているため）。右手の電源が入っていないときは、左手のリセットボタンをすばやく2回押す。</td></tr>
-      <tr><td>マウスレイヤーから早く抜けたい</td><td>ボールを動かさずに10秒待つと、自動で文字入力レイヤーに戻る。</td></tr>
-      <tr><td>A や J などの文字キーを押し続けて同じ文字を連続入力したい</td><td>普通に押し続ける。<kbd>D</kbd> や <kbd>Tab</kbd>、<kbd>Space</kbd> など長押しで役割が変わるキーは、1回打ってから0.2秒以内にもう一度押して押し続けると、連続で入力される。</td></tr>
+      <tr><td>ファームウェアを書き込みたい</td><td>設定レイヤーで、書き込みたい側の <b>Shift の位置</b> のキーを押す。PC に「XIAO-SENSE」というドライブが表示されたら、ファイルをコピーする（<kbd>make build-flash-right</kbd> などを使うと自動でコピーされる）。Shift の位置のキーの代わりに、書き込みたい側のリセットボタンをすばやく2回押してもいい。</td></tr>
+      <tr><td>マウスレイヤーから早く抜けたい</td><td>マウスレイヤーでキーが割り当てられていないキーを押すと、すぐに文字入力レイヤーに戻る。<kbd>英数</kbd> か <kbd>かな</kbd> を押してから文字を打ち始めると、抜けるのと入力の切り替えが一度にできる。</td></tr>
     </table>
   </section>
 </main>
@@ -217,6 +211,8 @@ const CATEGORIES = {
 
 // キーを作る。t: 短く押したとき、h: 長押ししたとき、c: 種類、s: 補足
 const k = (t, c = "letter", h = "", s = "") => ({ t, c, h, s });
+// Shift と一緒に押したときの文字を、キーの上に小さく出す
+const withShift = (key, shifted) => ({ ...key, above: shifted });
 const _ = null; // 文字入力レイヤーと同じ
 
 const BASE = [
@@ -224,10 +220,10 @@ const BASE = [
   k("Y"),k("U"),k("I"),k("O"),k("P"), k("⌫","edit","","Backspace"),
 
   k("Esc","mod","⌃ Control"), k("A"),k("S"),k("D","layer","削除"),k("F"),k("G"),
-  k("H"),k("J"),k("K"),k("L"), k("-","sym"), k("⏎","edit","","Enter"),
+  k("H"),k("J"),k("K"),k("L"), withShift(k("-","sym"), "_"), k("⏎","edit","","Enter"),
 
   k("Shift","mod"), k("Z"),k("X"),k("C"),k("V"),k("B"),
-  k("N"),k("M"),k(",","sym","","Shift で !"),k(".","sym","","Shift で ?"),k("/","sym","","Shift で \\"), k("Shift","mod"),
+  k("N"),k("M"),withShift(k(",","sym"), "!"),withShift(k(".","sym"), "?"),withShift(k("/","sym"), "\\"), k("Shift","mod"),
 
   k("なし","none"), k("なし","none"), k("なし","none"),
   k("なし","none"), k("Space","layer","数字と移動"), k("⌘","mod","","Command"),
@@ -244,10 +240,9 @@ const LAYERS = [
     keys: BASE,
     notes: [
       "<kbd>Space</kbd> を長押しすると「数字と移動」、<kbd>かな</kbd> を長押しすると「記号」のレイヤーに切り替わります。",
-      "<kbd>かな</kbd> とその左隣の <kbd>英数</kbd>、または <kbd>Space</kbd> とその右隣の <kbd>⌘</kbd> を同時に押したままにすると「設定」のレイヤーに切り替わります。",
-      "<kbd>D</kbd> を0.2秒以上押し続けると「削除」のレイヤーに切り替わります。文字を打った直後（0.15秒以内）に <kbd>D</kbd> を押したときは切り替わらず、<b>d</b> が入力されます。",
-      "<kbd>Esc</kbd> は、押したまま別のキーを打つとすぐに <kbd>⌃ Control</kbd> として働きます。",
-      "<kbd>,</kbd> <kbd>.</kbd> <kbd>/</kbd> を Shift と一緒に押すと、<b>!</b> <b>?</b> <b>\\</b> になります。<kbd>⌘</kbd> などと一緒に押したとき（<kbd>⌘ Shift .</kbd> など）は変わらないので、ショートカットはそのまま使えます。",
+      "<kbd>かな</kbd> とその左隣の <kbd>英数</kbd> を同時に押したままにすると「設定」のレイヤーに切り替わります。",
+      "<kbd>D</kbd> を長押しすると「削除」のレイヤーに切り替わります。",
+      "<kbd>,</kbd> <kbd>.</kbd> <kbd>/</kbd> を Shift と一緒に押すと、<b>!</b> <b>?</b> <b>\\</b> になります。<kbd>⌘</kbd> などと一緒に押したとき（<kbd>⌘ Shift .</kbd> など）は変わらないので、ショートカットはそのまま使えます。<ul><li><kbd>,</kbd> と <kbd>.</kbd> を <b>!</b> と <b>?</b> にしたのは、文の終わりに打つ記号をここに集めるためです。</li><li><kbd>/</kbd> を <b>\\</b> にしたのは、<b>/</b> と向きが逆なだけでわかりやすいからです。</li></ul>",
       "右下の <kbd>音量 −</kbd> と <kbd>音量 ＋</kbd> を同時に押すと、ミュートを切り替えます。",
     ],
   },
@@ -264,15 +259,15 @@ const LAYERS = [
       k("1","num"),k("2","num"),k("3","num"),k("4","num"),k("5","num"), _,
 
       _, _,_,_,_,_,
-      k("+","sym"), k("−","sym"), k("*","sym"), _, _, _,
+      k("+","sym"), k("−","sym"), k("*","sym"), k(".","sym"), k("/","sym"), _,
 
       _,_,_,_,_,_, _,_, k("明るさ −","media"), k("明るさ ＋","media"),
     ],
     notes: [
-      "数字は、中段の <kbd>H J K L -</kbd> が 1〜5、上段の <kbd>Y U I O P</kbd> が 6 7 8 9 0 です。キーボードの数字の段と同じく、1 から始まって 0 が最後です。",
+      "数字は、中段の <kbd>H J K L -</kbd> が 1 2 3 4 5、上段の <kbd>Y U I O P</kbd> が 6 7 8 9 0 です。",
       "左手は矢印キーです。<kbd>E S D F</kbd> が ↑ ← ↓ → になります。",
       "下段の <kbd>N M ,</kbd> は、計算の基本の記号 <b>+ − *</b> です。",
-      "<kbd>.</kbd> と <kbd>/</kbd> はふだんどおり <b>.</b> と <b>/</b> が出るので、<b>2.1</b> のような小数も <kbd>Space</kbd> を押したまま打てます。<b>=</b> は記号レイヤーの <kbd>E</kbd> で打ちます。",
+      "<kbd>.</kbd> と <kbd>/</kbd> はふだんどおり <b>.</b> と <b>/</b> が出るので、<b>2.1</b> のような小数も <kbd>Space</kbd> を押したまま打てます。",
     ],
   },
   {
@@ -287,7 +282,7 @@ const LAYERS = [
       _, k("@","sym","","A: at"), k("*","sym","","S: star"), k("$","sym","","D: dollar"), k("/","sym","","F: forward slash"), k("`","sym","","G: grave"),
       k("#","sym","","H: hash"), k("[","sym"), k("]","sym"), k("<","sym"), k(">","sym"), _,
 
-      _, k("+","sym","","Z: zouka"), k("!","sym","","X: eXclamation"), k(":","sym","","Shift で ;\nC: colon"), k("|","sym","","V: vertical"), k("\\","sym","","B: backslash"),
+      _, k("+","sym","","Z: zouka"), k("!","sym","","X: eXclamation"), k(":","sym","","C: colon\n(Shift で ;)"), k("|","sym","","V: vertical"), k("\\","sym","","B: backslash"),
       k("&","sym","","N: 'n (and)"), k("%","sym","","M: mod"), _,_,_,_,
 
       _,_,_,_,_,_, _,_, _,_,
@@ -295,14 +290,14 @@ const LAYERS = [
     notes: [
       "記号の位置は、英語の呼び名の頭文字で覚えられるようにしています（例: <kbd>A</kbd> の位置が <b>@</b> = <b>a</b>t、<kbd>D</kbd> の位置が <b>$</b> = <b>d</b>ollar）。",
       "<kbd>C</kbd> の位置は、そのまま押すと <b>:</b>、Shift と一緒に押すと <b>;</b> になります。",
-      "<kbd>Z</kbd> の <b>+</b> だけは、こじつけで日本語の「<b>z</b>ouka（増加）」で覚えます。最初は <kbd>P</kbd>（plus）に置いていましたが、押しにくかったので押しやすく空いていた <kbd>Z</kbd> に移動しました。",
+      "<kbd>Z</kbd> の <b>+</b> だけは、こじつけで日本語の「<b>z</b>ouka（増加）」で覚えます（※ 最初は「plus」の <kbd>P</kbd> に置いていましたが、押しにくかったので <kbd>Z</kbd> に移動しました）。",
       "かっこは右手の <kbd>U I</kbd> が <b>( )</b>、<kbd>O P</kbd> が <b>{ }</b>、<kbd>J K</kbd> が <b>[ ]</b>、<kbd>L -</kbd> が <b>&lt; &gt;</b> です。",
     ],
   },
   {
     id: "layer3", name: "削除", short: "削除",
     enter: "左手の D を押したまま",
-    how: "左手の <b>D を0.2秒以上押したまま</b>、右手のキーを押します。",
+    how: "左手の <b>D を押したまま</b>、右手のキーを押します。",
     held: [15],
     keys: [
       _,_,_,_,_,_,
@@ -322,16 +317,16 @@ const LAYERS = [
   {
     id: "layer4", name: "設定", short: "設定",
     enter: "右親指の 英数 と かな を同時に押したまま",
-    how: "右手の親指で <b>かな とその左隣の 英数 を同時に押したまま</b>、ほかのキーを押します。左手の親指で Space とその右隣の ⌘ を同時に押したままにしても、同じように入れます。",
+    how: "<b>かな とその左隣の 英数</b> を同時に押したまま、ほかのキーを押します。",
     held: [42, 43],
     keys: [
       _,_,_,_,_,_,
       k("BT 0","sys","","接続先を切替"), k("BT 1","sys","","接続先を切替"), k("BT 2","sys","","接続先を切替"), k("BT 3","sys","","接続先を切替"), k("BT 4","sys","","接続先を切替"), _,
 
-      _,_,_,_,_,_,
-      k("BT 0 切断","sys"), k("BT 1 切断","sys"), k("BT 2 切断","sys"), k("BT 3 切断","sys"), k("BT 4 切断","sys"), k("Studio 解除","sys","","ZMK Studio"),
+      _, _, k("Studio 解除","sys","","S: studio"), _, _, _,
+      k("BT 0 切断","sys"), k("BT 1 切断","sys"), k("BT 2 切断","sys"), k("BT 3 切断","sys"), k("BT 4 切断","sys"), _,
 
-      k("書き込み待ち","sys","","左手側"), _, _, k("接続状況","sys","","LED で表示"), _, k("電池残量","sys","","LED で表示"),
+      k("書き込み待ち","sys","","左手側"), _, _, k("接続状況","sys","","C: connection"), _, k("電池残量","sys","","B: battery"),
       _,_,_,_,_, k("書き込み待ち","sys","","右手側"),
 
       _,_,_,_,_,_,
@@ -339,19 +334,19 @@ const LAYERS = [
       k("今の接続先を削除","sys","","ペアリング"), k("全部の接続先を削除","sys","","ペアリング"),
     ],
     notes: [
-      "右手の同時押しなら、左手をつないでいなくても入れます。右手だけを書き込みたいときは、右親指で2つ押したまま、右 Shift の位置の <b>書き込み待ち</b> を押します。",
+      "<b>書き込み待ち</b>（左右の Shift の位置）: 押した側のキーボードを再起動して、ファームウェアを書き込める状態にします。リセットボタンをすばやく2回押すのと同じです。PC に「XIAO-SENSE」というドライブが表示されたら、ファームウェアのファイルをコピーします。<ul><li>※ 右手は、左手とつながっていなくてもこのキーで書き込めます。左手は、右手とつながっていないとこのキーを使えません。</li></ul>",
       "<b>BT 0〜4</b>: Bluetooth でつなぐ PC を切り替えます。5台まで登録できます。",
-      "<b>BT 切断</b>: その番号の PC との接続を切ります。",
-      "<b>接続状況 / 電池残量</b>: キーボードの LED の色で、Bluetooth の接続状況と電池の残量を表示します。",
-      "<b>書き込み待ち</b>: 押した側のキーボードを、ファームウェアを書き込める状態にします。リセットボタンをすばやく2回押すのと同じです。",
-      "<b>Studio 解除</b>: ZMK Studio（ブラウザからキーマップを変更するツール）で設定を変更できるようにします。",
+      "<b>BT 切断</b>: BT 0〜4 で別の PC に切り替えても前の PC とは接続したままになるので、その接続を切ります。ペアリング情報は消えません。また、現在入力している PC との接続を切ることはできません。",
+      "<b>接続状況</b>（<kbd>C</kbd>: <b>c</b>onnection）: 右手は今の接続先との、左手は右手との接続状況を LED の色で表示します。<ul><li>青: つながっている / 黄: ペアリング待ち / 赤: つながっていない</li></ul>",
+      "<b>電池残量</b>（<kbd>B</kbd>: <b>b</b>attery）: 左右それぞれの電池の残量を LED の色で表示します。<ul><li>緑: 右手 30% 以上、左手 80% 以上 / 黄: その間 / 赤: 20% 未満 / 紫: 読み取れない</li></ul>",
+      "<b>Studio 解除</b>（<kbd>S</kbd>: <b>s</b>tudio）: ZMK Studio や DYA Studio などのキーボードの設定を変更するツールで設定を変更できるようにします。",
       "<b>今の接続先を削除 / 全部の接続先を削除</b>: Bluetooth のペアリング情報を消します。全部消すと、すべての PC とペアリングし直す必要があります。",
     ],
   },
   {
     id: "layer5", name: "マウス", short: "マウス",
     enter: "トラックボールを動かすと自動で入る",
-    how: "<b>トラックボールを動かすと自動で</b> このレイヤーに入ります。ボールを10秒動かさないと、自動で文字入力レイヤーに戻ります。",
+    how: "<b>トラックボールを動かすと自動で</b> このレイヤーに入ります。ボールを10秒動かさないか、このレイヤーでキーが割り当てられていないキーを押すと、文字入力レイヤーに戻ります。",
     held: [],
     keys: [
       _,_,_,_,_,_,
@@ -366,19 +361,18 @@ const LAYERS = [
       _,_,_,_,_,_, _,_, _,_,
     ],
     combos: [
-      [["J","K"], "戻る（ブラウザの前のページ）"],
-      [["K","L"], "進む（ブラウザの次のページ）"],
-      [["U","I"], "タブを閉じる（⌘ W）"],
-      [["I","O"], "新しいタブを開く（⌘ T）"],
-      [["J","K","L"], "範囲を選んでスクリーンショットを撮り、クリップボードにコピー（⌃ ⌥ S）"],
-      [["U","I","O"], "Shottr でスクリーンショットを撮る（⌘ Shift 2）"],
+      [["J","K"], "戻る（ブラウザの前のページ）", "マウスの戻るボタン"],
+      [["K","L"], "進む（ブラウザの次のページ）", "マウスの進むボタン"],
+      [["U","I"], "タブを閉じる", "⌘ W"],
+      [["I","O"], "新しいタブを開く", "⌘ T"],
+      [["J","K","L"], "範囲を選んでスクリーンショットを撮り、クリップボードにコピー", "⌃ ⌥ S"],
+      [["U","I","O"], "Shottr でスクリーンショットを撮る", "⌘ Shift 2"],
     ],
     notes: [
       "スクロールのキーは、短く押すと少しだけ、押し続けると押している間ずっとスクロールします。",
-      "Mac の「ナチュラルなスクロール」を有効にしていると、画面が動く向きが図と逆になります。",
+      "スクロールする向きが逆に見えるのは、Mac の「ナチュラルなスクロール」を有効にしているからです。",
       "<kbd>-</kbd> は、短く押すと <b>-</b> を入力し、押したままにすると「スクロール」レイヤーに入ります。",
-      "<kbd>J</kbd> + <kbd>K</kbd> + <kbd>L</kbd> のスクリーンショットは、macOS の設定で変えたショートカット <b>⌃ ⌥ S</b> を送ります。macOS 本来のショートカットは <b>⌘ ⌃ Shift 4</b> です。",
-      "左手のキーは文字入力レイヤーと同じなので、マウスレイヤーのままでも左手で文字を打てます。",
+      "<kbd>J</kbd> + <kbd>K</kbd> + <kbd>L</kbd> のスクリーンショットは、macOS の設定で変えたショートカット ⌃ ⌥ S を送ります。macOS 本来のショートカットは ⌘ ⌃ Shift 4 です。",
     ],
   },
   {
@@ -419,6 +413,13 @@ function renderKey(key, index, layer, isBase) {
   if (layer.held.includes(index)) classes.push("held");
   el.className = classes.join(" ");
 
+  if (shown.above && !(isTrans && !isBase)) {
+    const above = document.createElement("span");
+    above.className = "above";
+    above.textContent = shown.above;
+    el.appendChild(above);
+  }
+
   const tap = document.createElement("span");
   tap.className = "tap" + (shown.t.length > 4 ? " long" : "");
   tap.textContent = shown.t;
@@ -457,14 +458,15 @@ function renderLayer(layer, number) {
 
   const combosHtml = layer.combos ? `
     <h3>同時押し（このレイヤーで、並んだキーを同時に押す）</h3>
-    <div class="combos">
-      ${layer.combos.map(([keys, what]) => `
-        <div class="combo">
-          <span class="keys">${keys.map(x => `<kbd>${x}</kbd>`).join(" + ")}</span>
-          <span class="arrow">→</span>
-          <span>${what}</span>
-        </div>`).join("")}
-    </div>` : "";
+    <table class="combos">
+      <tr><th style="width:18%">同時に押すキー</th><th>動き</th><th style="width:22%">送るキー</th></tr>
+      ${layer.combos.map(([keys, what, sent]) => `
+        <tr>
+          <td class="keys">${keys.map(x => `<kbd>${x}</kbd>`).join(" + ")}</td>
+          <td>${what}</td>
+          <td>${sent}</td>
+        </tr>`).join("")}
+    </table>` : "";
 
   section.innerHTML = `
     <h2><span class="num">${number}</span>${layer.name}</h2>
