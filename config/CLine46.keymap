@@ -292,14 +292,14 @@
 
         // 数字と移動
         //   右手: 数字（中段 H J K L - が 1〜5、上段 Y U I O P が 6 7 8 9 0。キーボードの数字の段と同じく 1 から始めて 0 を最後に置く）
-        //         計算の基本の記号（下段 N M , . / が + - * / =）
+        //         計算の基本の記号（下段 N M , が + - *）。. と / はそのまま出るので、2.1 のような小数もこのレイヤーのまま打てる
         //   左手: 矢印
         //   右下の2キー: 画面の明るさ
         layer_1 {
             bindings = <
 &trans   &trans         &kp LA(LEFT)   &kp UP     &kp LA(RIGHT)   &trans                            &kp N6     &kp N7      &kp N8      &kp N9      &kp N0         &trans
 &trans   &kp LG(LEFT)   &kp LEFT       &kp DOWN   &kp RIGHT       &kp LG(RIGHT)                     &kp N1     &kp N2      &kp N3      &kp N4      &kp N5         &trans
-&trans   &trans         &trans         &trans     &trans          &trans                            &kp PLUS   &kp MINUS   &kp ASTRK   &kp SLASH   &kp EQUAL      &trans
+&trans   &trans         &trans         &trans     &trans          &trans                            &kp PLUS   &kp MINUS   &kp ASTRK   &trans      &trans         &trans
          &trans         &trans         &trans     &trans          &trans          &trans   &trans   &trans                                         &kp C_BRI_DN   &kp C_BRI_UP
             >;
         };
