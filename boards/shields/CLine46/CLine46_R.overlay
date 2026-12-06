@@ -68,13 +68,13 @@
         //<&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;       //Y軸反転
         //<&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
         <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
-        <&zip_temp_layer 4 10000>;                          //オートマウスレイヤー: ボールを動かすとレイヤー4に入り、10秒動かさないと抜ける
+        <&zip_temp_layer 5 10000>;                          //オートマウスレイヤー: ボールを動かすとレイヤー5に入り、10秒動かさないと抜ける
 
 
     scroller {
-        layers = <5>;
+        layers = <6>;
         input-processors =
-            <&zip_temp_layer 4 10000>,                          //ボールでスクロールしている間も、レイヤー4の残り時間を10秒に戻す
+            <&zip_temp_layer 5 10000>,                          //ボールでスクロールしている間も、レイヤー5の残り時間を10秒に戻す
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             // <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,       //Y軸反転
@@ -85,7 +85,7 @@
     };
 };
 
-// オートマウスレイヤー（レイヤー4）の動き方
+// オートマウスレイヤー（レイヤー5）の動き方
 &zip_temp_layer {
     // キーを打ってから 200ms はボールを動かしてもレイヤーに入らない
     require-prior-idle-ms = <200>;

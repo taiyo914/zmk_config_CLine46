@@ -48,10 +48,10 @@
     quick-release;
 };
 
-// スクロールしたとき、オートマウスレイヤー（レイヤー4）の残り時間を10秒に戻す
+// スクロールしたとき、オートマウスレイヤー（レイヤー5）の残り時間を10秒に戻す
 // - レイヤー番号と時間は CLine46_R.overlay の設定とそろえる
 &msc_input_listener {
-    input-processors = <&zip_temp_layer 4 10000>;
+    input-processors = <&zip_temp_layer 5 10000>;
 };
 
 / {
@@ -201,20 +201,20 @@
     combos {
         compatible = "zmk,combos";
 
-        // 左親指の Space とその右隣を同時に押している間、レイヤー3（設定）に入る
+        // 左親指の Space とその右隣を同時に押している間、レイヤー4（設定）に入る
         combo_settings {
             timeout-ms = <50>;
             key-positions = <40 41>;
-            bindings = <&mo 3>;
+            bindings = <&mo 4>;
             layers = <0>;
         };
 
-        // 右親指の かな とその左隣を同時に押している間も、レイヤー3（設定）に入る
+        // 右親指の かな とその左隣を同時に押している間も、レイヤー4（設定）に入る
         // - 左手をつながずに、右手だけで書き込み待ちにするため
         combo_settings_right {
             timeout-ms = <50>;
             key-positions = <42 43>;
-            bindings = <&mo 3>;
+            bindings = <&mo 4>;
             layers = <0>;
         };
 
@@ -224,7 +224,7 @@
             timeout-ms = <50>;
             key-positions = <44 45>;
             bindings = <&kp C_MUTE>;
-            layers = <0 2 4 5 6>;
+            layers = <0 2 3 5 6>;
         };
 
         // マウスレイヤーで J と K を同時に押すと、ブラウザなどで前のページに戻る
@@ -232,7 +232,7 @@
             timeout-ms = <50>;
             key-positions = <19 20>;
             bindings = <&mkp MB4>;
-            layers = <4>;
+            layers = <5>;
         };
 
         // マウスレイヤーで K と L を同時に押すと、ブラウザなどで次のページに進む
@@ -240,7 +240,7 @@
             timeout-ms = <50>;
             key-positions = <20 21>;
             bindings = <&mkp MB5>;
-            layers = <4>;
+            layers = <5>;
         };
 
         // マウスレイヤーで U と I を同時に押すと、Cmd+W でタブを閉じる
@@ -248,7 +248,7 @@
             timeout-ms = <50>;
             key-positions = <7 8>;
             bindings = <&kp LG(W)>;
-            layers = <4>;
+            layers = <5>;
         };
 
         // マウスレイヤーで I と O を同時に押すと、Cmd+T で新しいタブを開く
@@ -256,7 +256,7 @@
             timeout-ms = <50>;
             key-positions = <8 9>;
             bindings = <&kp LG(T)>;
-            layers = <4>;
+            layers = <5>;
         };
 
         // マウスレイヤーで J と K と L を同時に押すと、Mac の範囲指定スクリーンショットをクリップボードにコピーする（Ctrl+Option+S）
@@ -265,7 +265,7 @@
             timeout-ms = <50>;
             key-positions = <19 20 21>;
             bindings = <&kp LC(LA(S))>;
-            layers = <4>;
+            layers = <5>;
         };
 
         // マウスレイヤーで U と I と O を同時に押すと、Shottr のスクリーンショットを撮る（Cmd+Shift+2）
@@ -273,7 +273,7 @@
             timeout-ms = <50>;
             key-positions = <7 8 9>;
             bindings = <&kp LG(LS(N2))>;
-            layers = <4>;
+            layers = <5>;
         };
     };
 
@@ -284,7 +284,7 @@
         layer_0 {
             bindings = <
 &mt LALT TAB          &kp Q    &kp W    &kp E               &kp R            &kp T                               &kp Y         &kp U   &kp I          &kp O         &kp P          &kp BSPC
-&ctrl_esc LCTRL ESC   &kp A    &kp S    &letter_layer 6 D   &kp F            &kp G                               &kp H         &kp J   &kp K          &kp L         &kp MINUS      &kp RET
+&ctrl_esc LCTRL ESC   &kp A    &kp S    &letter_layer 3 D   &kp F            &kp G                               &kp H         &kp J   &kp K          &kp L         &kp MINUS      &kp RET
 &kp LSHIFT            &kp Z    &kp X    &kp C               &kp V            &kp B                               &kp N         &kp M   &comma_excl    &dot_qmark    &slash_bslh    &kp RSHIFT
                       &trans   &trans   &trans              &kp LALT         &lt 1 SPACE   &kp LGUI   &mt RGUI LANG2   &lt 2 LANG1                                  &kp C_VOL_DN   &kp C_VOL_UP
             >;
@@ -322,6 +322,20 @@
             >;
         };
 
+        // 削除
+        //   入り方: D を押し続ける
+        //   J: カーソルの左の1文字を削除（Backspace）  K: カーソルの右の1文字を削除（Delete）
+        //   H: カーソルの左の1単語を削除（Option+Backspace）  L: カーソルの右の1単語を削除（Option+Delete）
+        //   U: カーソルから行の先頭までを削除（Cmd+Backspace）  I: カーソルから行の末尾までを削除（Ctrl+K）
+        layer_3 {
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &kp LG(BSPC)   &kp LC(K)   &trans         &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &kp LA(BSPC)    &kp BSPC       &kp DEL     &kp LA(DEL)    &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &trans         &trans      &trans         &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                                    &trans   &trans
+            >;
+        };
+
         // 設定
         //   上段: Bluetooth の接続先の切り替え
         //   中段: 接続先との切断
@@ -330,7 +344,7 @@
         //   shiftの位置: 押した側を書き込み待ちの状態にする（リセットボタンを2回押すのと同じ）
         //   C: Bluetooth の接続状況を LED で表示する（connection）
         //   B: 電池の残量を LED で表示する（battery）
-        layer_3 {
+        layer_4 {
             bindings = <
 &trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_SEL 0     &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4    &trans
 &trans        &trans   &trans   &trans     &trans   &trans                       &bt BT_DISC 0    &bt BT_DISC 1   &bt BT_DISC 2   &bt BT_DISC 3   &bt BT_DISC 4   &studio_unlock
@@ -350,10 +364,10 @@
         //   J と K と L の同時押し: Mac のスクリーンショット（Ctrl+Option+S）（combos で設定）
         //   U と I と O の同時押し: Shottr のスクリーンショット（Cmd+Shift+2）（combos で設定）
         //   -: 単押しで -、押している間スクロールレイヤー
-        layer_4 {
+        layer_5 {
             bindings = <
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   SCROLL_KEY_RIGHT   SCROLL_KEY_DOWN   SCROLL_KEY_LEFT   &trans                  &trans
-&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &mkp MB1           SCROLL_KEY_UP     &mkp MB2          &minus_scroll 5 MINUS   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &trans   &mkp MB1           SCROLL_KEY_UP     &mkp MB2          &minus_scroll 6 MINUS   &trans
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans             &trans            &trans            &trans                  &trans
          &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                                          &trans                  &trans
             >;
@@ -364,26 +378,12 @@
         //   入っている間はボールでスクロールする
         //   I: Cmd+↑  K: Cmd+↓（Karabiner でアプリごとのタブ切り替えに変えている）
         //   J: ←  L: →（YouTube などで動画を巻き戻す・早送りするため）
-        layer_5 {
+        layer_6 {
             bindings = <
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans     &kp LG(UP)     &trans      &trans   &trans
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   &kp LEFT   &kp LG(DOWN)   &kp RIGHT   &trans   &trans
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans   &trans     &trans         &trans      &trans   &trans
          &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                         &trans   &trans
-            >;
-        };
-
-        // 削除
-        //   入り方: D を押し続ける
-        //   J: カーソルの左の1文字を削除（Backspace）  K: カーソルの右の1文字を削除（Delete）
-        //   H: カーソルの左の1単語を削除（Option+Backspace）  L: カーソルの右の1単語を削除（Option+Delete）
-        //   U: カーソルから行の先頭までを削除（Cmd+Backspace）  I: カーソルから行の末尾までを削除（Ctrl+K）
-        layer_6 {
-            bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &kp LG(BSPC)   &kp LC(K)   &trans         &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                     &kp LA(BSPC)    &kp BSPC       &kp DEL     &kp LA(DEL)    &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &trans         &trans      &trans         &trans   &trans
-         &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                                    &trans   &trans
             >;
         };
     };
