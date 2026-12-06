@@ -173,18 +173,6 @@
   </section>
 
   <div id="layers"></div>
-
-  <section id="tips">
-    <h2><span class="num">!</span>知っておくと便利なこと</h2>
-    <table>
-      <tr><th style="width:32%">こんなとき</th><th>こうする</th></tr>
-      <tr><td>キーボードが反応しない・別の PC につながっている</td><td>設定レイヤーで右手上段の <b>BT 0〜4</b> を押して、つなぎたい PC の番号に切り替える。</td></tr>
-      <tr><td>新しい PC とつなぎたい</td><td>設定レイヤーで、まだ使っていない番号の <b>BT</b> キーを押し、PC の Bluetooth 設定からペアリングする。その番号に古い PC が登録されているときは、先に右下の <b>今の接続先を削除</b> を押す。</td></tr>
-      <tr><td>電池がどれくらい残っているか知りたい</td><td>設定レイヤーで <b>B</b> の位置のキーを押す。LED の色で残量がわかる。</td></tr>
-      <tr><td>ファームウェアを書き込みたい</td><td>設定レイヤーで、書き込みたい側の <b>Shift の位置</b> のキーを押す。PC に「XIAO-SENSE」というドライブが表示されたら、ファイルをコピーする（<kbd>make build-flash-right</kbd> などを使うと自動でコピーされる）。Shift の位置のキーの代わりに、書き込みたい側のリセットボタンをすばやく2回押してもいい。</td></tr>
-      <tr><td>マウスレイヤーから早く抜けたい</td><td>マウスレイヤーでキーが割り当てられていないキーを押すと、すぐに文字入力レイヤーに戻る。<kbd>英数</kbd> か <kbd>かな</kbd> を押してから文字を打ち始めると、抜けるのと入力の切り替えが一度にできる。</td></tr>
-    </table>
-  </section>
 </main>
 
 <script>
@@ -487,8 +475,7 @@ function renderPage() {
   const layers = document.getElementById("layers");
 
   nav.innerHTML = `<a href="#basics">はじめに</a>` +
-    LAYERS.map((l, i) => `<a href="#${l.id}">${i} ${l.short}</a>`).join("") +
-    `<a href="#tips">便利なこと</a>`;
+    LAYERS.map((l, i) => `<a href="#${l.id}">${i} ${l.short}</a>`).join("");
 
   map.innerHTML = LAYERS.map((l, i) => `
     <a href="#${l.id}">
