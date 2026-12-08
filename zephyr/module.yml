@@ -1,4 +1,6 @@
 name: CLine45
 build:
+  # リポジトリ直下の CMakeLists.txt で、src/ のプログラムをファームウェアに組み込む
+  cmake: .
   settings:
     board_root: .
