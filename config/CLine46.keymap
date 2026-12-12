@@ -151,15 +151,24 @@
         };
 
         // Shift の有無で送る文字を変えるキー。Shift ありのときは Shift を外して送る
+        // - Cmd・Ctrl・Option と一緒に押したときは、下の , . / と同じように元の ; キーのまま送る（Cmd+; など）
 
-        semi_colon: semi_colon {
+        semi_shift: semi_shift {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp COLON>, <&unshifted SEMI>;    // 単押し ':' / Shift ';'
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
-        // , . / を Shift と一緒に押したときの記号を ! ? \ にする（Karabiner の apple-keyboards-shift-symbols と同じ）
+        semi_colon: semi_colon {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&semi_shift>, <&kp SEMI>;
+            mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LGUI|MOD_RGUI|MOD_LCTL|MOD_RCTL|MOD_LALT|MOD_RALT)>;
+        };
+
+        // , . / を Shift と一緒に押したときの記号を ! ? \ にする
         // - Cmd・Ctrl・Option と一緒に押したときは、ショートカットを変えないように元のキーのまま送る（Cmd+Shift+. など）
         // - *_shift が Shift のときの記号を決め、外側のキーが Cmd・Ctrl・Option のときに元のキーに戻す
 
