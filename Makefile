@@ -43,7 +43,7 @@ cp -X "$(WS_DIR)/build/$(1)/zephyr/zmk.uf2" "$(DRIVE)/"
 @echo "書き込みました: build/$(1)/zephyr/zmk.uf2"
 endef
 
-.PHONY: help build-right build-left build-both flash-right flash-left build-flash-right build-flash-left build-reset flash-reset
+.PHONY: help build-right build-left build-both flash-right flash-left build-flash-right build-flash-left build-reset flash-reset build-flash-left-cpu-usage build-flash-left-cpu-usage-slow-scan
 
 help:
 	@echo "make build-right        右手側をビルドする"
@@ -55,6 +55,8 @@ help:
 	@echo "make build-flash-left   左手側をビルドして、そのまま XIAO-SENSE ドライブにコピーする"
 	@echo "make build-reset        設定をリセットするためのファームウェア（settings_reset）をビルドする"
 	@echo "make flash-reset        ビルド済みの settings_reset を XIAO-SENSE ドライブにコピーする"
+	@echo "make build-flash-left-cpu-usage            計測用: CPU の使用率をログに出す左手側をビルドして書き込む"
+	@echo "make build-flash-left-cpu-usage-slow-scan  計測用: 上と同じで、キーを読み取る間隔を 100ms にしたもの"
 	@echo ""
 	@echo "flash で始まるコマンドは macOS 専用（/Volumes/XIAO-SENSE にコピーする）"
 
@@ -77,6 +79,15 @@ build-flash-right: build-right
 
 build-flash-left: build-left
 	$(call flash,left)
+
+# 計測用: CPU が動いていた時間の割合を USB のログに出す左手側のファームウェア。slow-scan はキーを読み取る間隔を 100ms に延ばしたもの
+build-flash-left-cpu-usage:
+	$(call build,left-cpu-usage,CLine46_L rgbled_adapter,-S zmk-usb-logging -S cpu-usage-log)
+	$(call flash,left-cpu-usage)
+
+build-flash-left-cpu-usage-slow-scan:
+	$(call build,left-cpu-usage-slow-scan,CLine46_L rgbled_adapter,-S zmk-usb-logging -S cpu-usage-log -S slow-scan)
+	$(call flash,left-cpu-usage-slow-scan)
 
 # 設定をリセットするためのファームウェア。左右どちらにも同じファイルを書き込む
 build-reset:

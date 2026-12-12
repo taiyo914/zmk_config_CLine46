@@ -1,0 +1,5 @@
+# 計測用: CPU が動いていた時間の割合を、10秒ごとに USB のログに出す（src/cpu_usage_log.c）
+# ログを見るには zmk-usb-logging も一緒に付ける
+name: cpu-usage-log
+append:
+  EXTRA_CONF_FILE: cpu-usage-log.conf

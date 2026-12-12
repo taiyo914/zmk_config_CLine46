@@ -4,3 +4,5 @@ build:
   cmake: .
   settings:
     board_root: .
+    # snippets/ にある計測用の snippet を、west build の -S で使えるようにする
+    snippet_root: .

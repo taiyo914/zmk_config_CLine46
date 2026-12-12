@@ -1,0 +1,5 @@
+# 計測用: キーを読み取る間隔を 1ms から 100ms に延ばす
+# cpu-usage-log と一緒に付けて、1ms ごとの読み取りがどれくらい CPU を使っているかを比べるためのもの
+name: slow-scan
+append:
+  EXTRA_DTC_OVERLAY_FILE: slow-scan.overlay
