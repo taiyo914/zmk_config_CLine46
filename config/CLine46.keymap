@@ -86,6 +86,29 @@
                 <&macro_tap>,
                 <&macro_param_1to1 &msc MACRO_PLACEHOLDER>;
         };
+
+        // 削除レイヤーで、カーソルの左・右の2文字をまとめて削除する
+        // - 2回目のキーは離すまで押したままにする。押し続けると Mac のキーリピートで削除を続ける
+
+        bspc_x2: bspc_x2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_tap &kp BSPC>,
+                <&macro_press &kp BSPC>,
+                <&macro_pause_for_release>,
+                <&macro_release &kp BSPC>;
+        };
+
+        del_x2: del_x2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_tap &kp DEL>,
+                <&macro_press &kp DEL>,
+                <&macro_pause_for_release>,
+                <&macro_release &kp DEL>;
+        };
     };
 
     behaviors {
@@ -317,12 +340,13 @@
         // 削除
         //   入り方: D を押し続ける
         //   J: カーソルの左の1文字を削除（Backspace）  K: カーソルの右の1文字を削除（Delete）
-        //   H: カーソルの左の1単語を削除（Option+Backspace）  L: カーソルの右の1単語を削除（Option+Delete）
+        //   H: カーソルの左の2文字を削除（Backspace 2回）  L: カーソルの右の2文字を削除（Delete 2回）
         //   U: カーソルから行の先頭までを削除（Cmd+Backspace）  I: カーソルから行の末尾までを削除（Ctrl+K）
+        //   Y: カーソルの左の1単語を削除（Option+Backspace）  O: カーソルの右の1単語を削除（Option+Delete）
         layer_3 {
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                     &trans          &kp LG(BSPC)   &kp LC(K)   &trans         &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                     &kp LA(BSPC)    &kp BSPC       &kp DEL     &kp LA(DEL)    &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &kp LA(BSPC)    &kp LG(BSPC)   &kp LC(K)   &kp LA(DEL)    &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                     &bspc_x2        &kp BSPC       &kp DEL     &del_x2        &trans   &trans
 &trans   &trans   &trans   &trans   &trans   &trans                     &trans          &trans         &trans      &trans         &trans   &trans
          &trans   &trans   &trans   &trans   &trans   &trans   &trans   &trans                                                    &trans   &trans
             >;

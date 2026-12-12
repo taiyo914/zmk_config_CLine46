@@ -293,17 +293,17 @@ const LAYERS = [
     held: [15],
     keys: [
       _,_,_,_,_,_,
-      _, k("行頭まで削除","edit","","⌘ ⌫"), k("行末まで削除","edit","","⌃ K"), _, _, _,
+      k("単語削除 ←","edit","","⌥ ⌫"), k("行頭まで削除","edit","","⌘ ⌫"), k("行末まで削除","edit","","⌃ K"), k("単語削除 →","edit","","⌥ Delete"), _, _,
 
       _,_,_,_,_,_,
-      k("単語削除 ←","edit","","⌥ ⌫"), k("⌫","edit","","Backspace"), k("⌦","edit","","Delete"), k("単語削除 →","edit","","⌥ Delete"), _, _,
+      k("2文字削除 ←","edit","","⌫ ×2"), k("⌫","edit","","Backspace"), k("⌦","edit","","Delete"), k("2文字削除 →","edit","","⌦ ×2"), _, _,
 
       _,_,_,_,_,_, _,_,_,_,_,_,
       _,_,_,_,_,_, _,_, _,_,
     ],
     notes: [
-      "<kbd>J</kbd> と <kbd>K</kbd> は1文字ずつ、<kbd>H</kbd> と <kbd>L</kbd> は1単語ずつ、<kbd>U</kbd> と <kbd>I</kbd> は行の端まで削除します。",
-      "<kbd>H</kbd> <kbd>J</kbd> <kbd>U</kbd> はカーソルの左側、<kbd>K</kbd> <kbd>L</kbd> <kbd>I</kbd> はカーソルの右側を削除します。",
+      "<kbd>J</kbd> と <kbd>K</kbd> は1文字ずつ、<kbd>H</kbd> と <kbd>L</kbd> は2文字ずつ、<kbd>Y</kbd> と <kbd>O</kbd> は1単語ずつ、<kbd>U</kbd> と <kbd>I</kbd> は行の端まで削除します。",
+      "<kbd>H</kbd> <kbd>J</kbd> <kbd>Y</kbd> <kbd>U</kbd> はカーソルの左側、<kbd>K</kbd> <kbd>L</kbd> <kbd>I</kbd> <kbd>O</kbd> はカーソルの右側を削除します。",
     ],
   },
   {
