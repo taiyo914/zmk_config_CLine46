@@ -98,6 +98,9 @@
         // キーを読み取る間隔を 5ms にする（初期値は 1ms）
         // この基板では RC(5,4) がいつも押された状態に見えて読み取りが止まらず、1ms だと CPU の約29%を使って電池が早く減るため
         debounce-scan-period-ms = <5>;
+        // キーを離したと確定するまでの時間を 15ms にする（初期値は 5ms）
+        // 読み取り間隔が 5ms だと、離すときのチャタリングを見逃して1回の押下が2回入力されることがあるため
+        debounce-release-ms = <15>;
     };
 
     trackball_listener: trackball_listener {
