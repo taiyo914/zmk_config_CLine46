@@ -110,29 +110,6 @@
                 <&macro_release &kp DEL>;
         };
 
-        // 数字と移動のレイヤーで、カーソルを左・右に2文字ずつ動かす
-        // - 2回目のキーは離すまで押したままにする。押し続けると Mac のキーリピートで動き続ける
-
-        left_x2: left_x2 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&macro_tap &kp LEFT>,
-                <&macro_press &kp LEFT>,
-                <&macro_pause_for_release>,
-                <&macro_release &kp LEFT>;
-        };
-
-        right_x2: right_x2 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&macro_tap &kp RIGHT>,
-                <&macro_press &kp RIGHT>,
-                <&macro_pause_for_release>,
-                <&macro_release &kp RIGHT>;
-        };
-
         // 数字と移動のレイヤーで、今いる行をまるごと選択する（行頭に移ってから行末まで選択する）
 
         select_line: select_line {
@@ -348,13 +325,13 @@
         // 数字と移動
         //   右手: 数字（中段 H J K L - が 1〜5、上段 Y U I O P が 6 7 8 9 0。キーボードの数字の段と同じく 1 から始めて 0 を最後に置く）
         //         計算の基本の記号（下段 N M , が + - *）。. と / はそのまま出るので、2.1 のような小数もこのレイヤーのまま打てる
-        //   左手: 矢印。上段とホーム段の外側は削除レイヤーと同じ並び（W R が行頭・行末、Q T が1単語、A G が2文字）
+        //   左手: 矢印（W R が1単語、A G が行頭・行末、Q T が Option+↓ ↑）
         //         下段は選択（X V が Shift+← →、Z B が行頭・行末まで、C が今いる行をまるごと）
         //   右下の2キー: 画面の明るさ
         layer_1 {
             bindings = <
-&trans   &kp LA(LEFT)   &kp LG(LEFT)   &kp UP     &kp LG(RIGHT)   &kp LA(RIGHT)                     &kp N6     &kp N7      &kp N8      &kp N9      &kp N0         &trans
-&trans   &left_x2       &kp LEFT       &kp DOWN   &kp RIGHT       &right_x2                         &kp N1     &kp N2      &kp N3      &kp N4      &kp N5         &trans
+&trans   &kp LA(DOWN)   &kp LA(LEFT)   &kp UP     &kp LA(RIGHT)   &kp LA(UP)                        &kp N6     &kp N7      &kp N8      &kp N9      &kp N0         &trans
+&trans   &kp LG(LEFT)   &kp LEFT       &kp DOWN   &kp RIGHT       &kp LG(RIGHT)                     &kp N1     &kp N2      &kp N3      &kp N4      &kp N5         &trans
 &trans   &kp LG(LS(LEFT))   &kp LS(LEFT)   &select_line   &kp LS(RIGHT)   &kp LG(LS(RIGHT))                 &kp PLUS   &kp MINUS   &kp ASTRK   &trans      &trans         &trans
          &trans         &trans         &trans     &trans          &trans          &trans   &trans   &trans                                         &kp C_BRI_DN   &kp C_BRI_UP
             >;
