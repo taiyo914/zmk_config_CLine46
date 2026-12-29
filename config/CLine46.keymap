@@ -145,7 +145,8 @@
 
         // 文字キーにレイヤーを持たせる設定（例: D を長押しで削除レイヤー）。単押しで文字、押している間レイヤーに入る
         // - 200ms 以上押したとき、または押している間に別のキーを押して離したときにホールドになる
-        // - 直前のキーを打ってから 150ms 以内に押したときは、文章を打っている途中とみなして必ず文字になる
+        // - 直前のキーを打ってから 150ms 以内に押したときは、文章を打っている途中とみなして、すぐに文字を入力する。
+        //   そのあとも 200ms まで押し続けたら、レイヤーに入る（下の letter_then_layer）
         // - 1回打ってから 200ms 以内にもう一度押して押し続けると、文字を連続で入力する
 
         letter_layer: letter_layer {
@@ -155,7 +156,20 @@
             tapping-term-ms = <200>;
             require-prior-idle-ms = <150>;
             quick-tap-ms = <200>;
-            bindings = <&mo>, <&kp>;
+            bindings = <&mo>, <&letter_then_layer>;
+        };
+
+        // letter_layer が文字に決めたときの動き。文字を入力したあとも hold-ms まで押し続けたら、layer のレイヤーに入る
+        // - これがないと、D を押し直すまで削除レイヤーに入れず、D を押したまま J を打つと jjjj と入力され続ける
+        // - 1回打ってから repeat-ms 以内にもう一度押したときは、レイヤーに入らず文字を連続で入力する
+        // - hold-ms は、Mac のキーリピートが始まる時間（225ms）より短くする。長くすると dddd と入力される
+
+        letter_then_layer: letter_then_layer {
+            compatible = "zmk,behavior-letter-then-layer";
+            #binding-cells = <1>;
+            layer = <3>;
+            hold-ms = <200>;
+            repeat-ms = <200>;
         };
 
         // Shift の有無で送る文字を変えるキー。Shift ありのときは Shift を外して送る

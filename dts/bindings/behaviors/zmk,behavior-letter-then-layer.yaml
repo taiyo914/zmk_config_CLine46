@@ -1,0 +1,19 @@
+description: 押すとすぐに文字を入力し、そのまま押し続けるとレイヤーに入るキー（src/behavior_letter_then_layer.c）
+
+compatible: "zmk,behavior-letter-then-layer"
+
+include: one_param.yaml
+
+properties:
+  layer:
+    type: int
+    required: true
+    description: 押し続けたときに入るレイヤーの番号
+  hold-ms:
+    type: int
+    required: true
+    description: レイヤーに入るまで押し続ける時間
+  repeat-ms:
+    type: int
+    required: true
+    description: 前に押してからこの時間以内にもう一度押したときは、レイヤーに入らず文字を連続で入力する

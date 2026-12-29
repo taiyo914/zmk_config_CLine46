@@ -4,5 +4,7 @@ build:
   cmake: .
   settings:
     board_root: .
+    # dts/bindings/ に書いた自作のキーの設定項目を、keymap で使えるようにする
+    dts_root: .
     # snippets/ にある計測用の snippet を、west build の -S で使えるようにする
     snippet_root: .
